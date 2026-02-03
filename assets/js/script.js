@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeNavigation();
     initializeParallaxLibrary(); // Real Parallax (Rellax.js)
     initializeParallax(); // Existing mouse move parallax
-    initializeCustomCursor();
     initializeScrollAnimations();
     initializeContactForm();
     initializeIntersectionObserver();
@@ -51,15 +50,8 @@ function initializeNavigation() {
         if (isMobile) {
             initializeDefaultCursor();
         } else {
-            // Only initialize custom cursor on desktop
-            if (!document.querySelector('.custom-cursor')) {
-                initializeCustomCursor();
-            } else {
-                // Ensure it's active
-                const cursor = document.querySelector('.custom-cursor');
-                cursor.style.display = 'block';
-                document.body.style.cursor = 'none';
-            }
+            // Custom cursor removed as requested
+            initializeDefaultCursor();
         }
     }
 
