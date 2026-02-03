@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeNavigation();
     initializeParallaxLibrary(); // Real Parallax (Rellax.js)
     initializeParallax(); // Existing mouse move parallax
-    initializeVibeCursor();
+    initializeCustomCursor();
     initializeScrollAnimations();
     initializeContactForm();
     initializeIntersectionObserver();
@@ -52,11 +52,11 @@ function initializeNavigation() {
             initializeDefaultCursor();
         } else {
             // Only initialize custom cursor on desktop
-            if (!document.querySelector('.vibe-cursor')) {
-                initializeVibeCursor();
+            if (!document.querySelector('.custom-cursor')) {
+                initializeCustomCursor();
             } else {
                 // Ensure it's active
-                const cursor = document.querySelector('.vibe-cursor');
+                const cursor = document.querySelector('.custom-cursor');
                 cursor.style.display = 'block';
                 document.body.style.cursor = 'none';
             }
@@ -64,7 +64,7 @@ function initializeNavigation() {
     }
 
     function initializeDefaultCursor() {
-        const cursor = document.querySelector('.vibe-cursor');
+        const cursor = document.querySelector('.custom-cursor');
         if (cursor) {
             cursor.style.display = 'none';
         }
@@ -135,13 +135,13 @@ function initializeParallax() {
     });
 }
 
-// Custom cursor with vibe check
-function initializeVibeCursor() {
+// Custom cursor implementation
+function initializeCustomCursor() {
     // Create cursor element if it doesn't exist
-    let cursor = document.querySelector('.vibe-cursor');
+    let cursor = document.querySelector('.custom-cursor');
     if (!cursor) {
         cursor = document.createElement('div');
-        cursor.classList.add('vibe-cursor');
+        cursor.classList.add('custom-cursor');
         document.body.appendChild(cursor);
     }
 
